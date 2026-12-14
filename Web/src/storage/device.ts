@@ -15,7 +15,7 @@
  */
 export const inGameDistribution = import.meta.env?.MODE === 'gamedistribution' || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('gamedistribution'));
 export const inPortal = import.meta.env?.MODE === 'playgama' || (typeof location !== 'undefined' && new URLSearchParams(location.search).has('playgama')) || inGameDistribution;
-/** `?werbung`: logs each Applixir ad step to the console, to test the ad process on the live site. */
+/** `?werbung`: switches the rewarded ads on while they are in testing. */
 export const testAds = typeof location !== 'undefined' && new URLSearchParams(location.search).has('werbung');
 
 /**

@@ -483,7 +483,7 @@ Android wrapper that opens `https://game.timing.love/?googleplaystore` in Chrome
 No separate build: every deploy reaches the app at once, and it shares save, offline mode and
 service worker with the browser game. `inPlayStore` (`src/storage/device.ts`) recognises the app
 by the query or Chrome's `android-app://` referrer and keeps that for the tab; the app shows no
-install tip or install row and no link to CrazyGames. Ads (Applixir) run as on the website.
+install tip or install row and no link to CrazyGames. Ads (AdSense) run as on the website.
 The query gets the default Content-Security-Policy.
 
 - **Start URL in the wrapper:** `/?googleplaystore`. Display fullscreen, orientation portrait.
@@ -526,14 +526,18 @@ app updates. On Android, TWA wrapper changes (permissions, native integrations, 
 manifest shortcuts copied at build time) still require a new Play Store build. See
 [NEW-PLAYSTORE-BUILD.md](../NEW-PLAYSTORE-BUILD.md) for the build checklist.
 
-## Applixir
+## AdSense
 
-`ui/applixir.ts` injects the Applixir SDK (`cdn.applixir.com`) only with `?werbung`; `index.html` holds the `#applixir-player` container.
-`src/ui/applixir.ts` starts a rewarded ad with the game's app key. No consent message and no other
-ad network: Applixir is the only ad provider. The default Content-Security-Policy in `nginx.conf`
-lets the SDK, its player and the ad frames through; the CrazyGames policy and the `?itch` policy
-stay closed to them. The CSP's Google ad hosts (imasdk, doubleclick, googlesyndication) are kept
-because Applixir's partners may deliver ads through them.
+`ui/ads.ts` injects Google's AdSense tag (publisher `ca-pub-8814590710596560`) and uses the Ad
+Placement API for H5 games. Only `adBreak({ type: 'reward' })`: no interstitials, no banners; keep
+Auto ads off in AdSense. The tag loads only in the production build, on the normal address and only
+with `?werbung`; `?werbung&adtest` asks for Google's test ads.
+
+Needed outside the repo: the site approved in AdSense and for H5 Games Ads, a GDPR message published
+under Privacy & messaging, and `ads.txt` on the root domain (`https://timing.love/ads.txt`, website
+repo; `public/ads.txt` here serves the same line on `game.timing.love`). The default
+Content-Security-Policy in `nginx.conf` lets Google's ad and consent hosts through; the `?itch`
+policy stays closed to them.
 
 ### Rewarded ads
 
@@ -545,13 +549,12 @@ the dial; it is used up by one round, won or lost, and the dial shows the chance
 `Casino.upgradeChance` in `core/`. The reward is paid only when the ad was watched to the end.
 
 - **Playgama** (`?playgama`): their rewarded ad, for the chest only. The other two are not offered there.
-- **Normal site and Google Play app** (the app opens the same page): Applixir (`ui/applixir.ts`). The
-  offers show only once the SDK is ready (`applixirReady`); sound is off while the ad plays. The reward
-  is paid on `complete` followed by the end of the ad (`allAdsCompleted`, `skipped`, `manuallyEnded`).
-  Without the SDK (blocker, offline) no ad plays and the offers pay nothing. **Ads are in testing
+- **Normal site and Google Play app** (the app opens the same page): Google (`ui/ads.ts`). The
+  offers show only once an ad is ready (`adReady`); sound is off while the ad plays. The reward
+  is paid only on `adViewed`.
+  Without the tag (blocker, offline) no ad plays and the offers pay nothing. **Ads are in testing
   (31.10.2026): every offer, on every channel, shows only with `?werbung` in the address** (`testAds`,
-  gated in `ui/shell.ts`: `adReady`, `adOffers`). That flag also logs each Applixir step to the console.
-  Remove the `testAds &&` there to release them.
+  gated in `ui/shell.ts`: `adReady`, `adOffers`). Remove the `testAds &&` there and in `ui/ads.ts` to release them.
 - Where the chance of an ad is limited (`frequencyCapped`), the game says "try again in a few minutes".
 - **Streak ads and the Doubled pay** (16.10.2026): three more offers, one pill under the top card of the Game tab
   (`present/adPill.ts`, `GameSession.gameAd`), shown only once an ad is ready: the broken Daily streak back (3 days or

@@ -7,6 +7,7 @@ import { startCloud } from './net/cloud';
 import { startTuning } from './net/tuning';
 import { S } from './present/strings';
 import { currentLanguage } from './present/i18n';
+import { startAds } from './ui/ads';
 import { startAnalytics } from './ui/analytics';
 import { reportState, startErrorReports } from './ui/errors';
 import { Casino } from './core/casino';
@@ -191,7 +192,8 @@ const shell = new Shell(app, canvas, layers);
 // In the frame the canvas first draws (its loop asked first), so the sky in index.html and the canvas's own never
 // show together or not at all. The first visit's lesson stays in front; the scene hovers behind it.
 if (!firstVisit) requestAnimationFrame(() => boot?.classList.add('live'));
-// Visit statistics load while the boot screen stands too, so nothing arrives once the game shows (Leo, 22.10.2026).
+// Ads and visit statistics load while the boot screen stands too, so nothing arrives once the game shows (Leo, 22.10.2026).
+startAds();
 startAnalytics();
 startErrorReports();
 reportState(() => {

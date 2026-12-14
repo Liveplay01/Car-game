@@ -21,7 +21,7 @@ import { PATCH_NOTES } from '../present/patchNotes';
 import { PhotoView } from './photo';
 import { onAdAudio, onPlatformPause, rewardedAd, rewardedAdsReady } from './playgama';
 import { onAdAudio as onGdAudio, onPlatformPause as onGdPause, rewardedAd as gdRewardedAd, rewardedAdsReady as gdReady } from './gamedistribution';
-import { applixirReady, applixirRewardedAd } from './applixir';
+import { adReady, onRewardedAudio, rewardedAdsense } from './ads';
 import { track, visitSource } from './analytics';
 
 const PERF_FRAMES = 1800;
@@ -238,10 +238,10 @@ export class Shell {
       sound: (id, pitch, pan) => this.audio.play(id, pitch, pan),
       // Felt a few ms after it is heard and seen, never on the same frame.
       haptic: (id, softness) => void setTimeout(() => this.haptics.play(id, softness), 6 + Math.random() * 10),
-      rewardedAd: (done) => (inGameDistribution ? gdRewardedAd(done) : inPortal ? rewardedAd(done) : applixirRewardedAd(done)),
+      rewardedAd: (done) => (inGameDistribution ? gdRewardedAd(done) : inPortal ? rewardedAd(done) : rewardedAdsense(done)),
       // Ads are still in testing (Leo, 31.10.2026): they show only on `/?werbung`, nowhere else. GameDistribution's
       // check needs a real ad to be watched in the game (17.11.2026), so there the chest's ad is live.
-      adReady: () => (inGameDistribution ? gdReady() : testAds && (inPortal ? rewardedAdsReady() : applixirReady())),
+      adReady: () => (inGameDistribution ? gdReady() : testAds && (inPortal ? rewardedAdsReady() : adReady())),
       // A free upgrade step and the Skin Upgrade's boost are for the normal site and the Play app, not CrazyGames or itch.io.
       adOffers: testAds && !inPortal && !inItch,
       feelsHaptics: this.haptics.supported,
@@ -249,6 +249,7 @@ export class Shell {
     const quietForAd = (on: boolean): void => this.audio.setSuspended(on || document.hidden);
     onAdAudio(quietForAd);
     onGdAudio(quietForAd);
+    onRewardedAudio(quietForAd);
     this.session = new GameSession(output);
     this.readBrowserText();
     this.session.nightPreview = import.meta.env.DEV && new URLSearchParams(location.search).has('night-preview');

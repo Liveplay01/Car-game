@@ -24,7 +24,7 @@ export const HOSTING = {
   location: 'Germany',
 };
 
-export const LEGAL_UPDATED = '5 November 2026';
+export const LEGAL_UPDATED = '14 December 2026';
 
 export const GAME_NAME = 'Roundabout Timing';
 
@@ -75,7 +75,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
     sections: [
       {
         paragraphs: [
-          `${GAME_NAME} has no sign-up. Your progress stays on your device. This page explains the few things that do leave it, the anonymous visit statistics, and the video ads Applixir may show on this site.`,
+          `${GAME_NAME} has no sign-up. Your progress stays on your device. This page explains the few things that do leave it, the anonymous visit statistics, and the video ads Google may show on this site.`,
           `Last updated: ${LEGAL_UPDATED}.`,
         ],
       },
@@ -193,11 +193,13 @@ export const LEGAL_DOCS: LegalDoc[] = [
         ],
       },
       {
-        heading: 'Advertising (Applixir)',
+        heading: 'Advertising (Google AdSense)',
         paragraphs: [
           'The ads are voluntary. The game shows an ad only when you tap "Watch ad" for a reward you can see before you tap: a free chest, a free upgrade step or a boost on the Skin Upgrade. Nothing plays by itself, and nothing in the game depends on watching one. You get the reward only when the ad was watched to the end. Not on CrazyGames.',
-          'On game.timing.love and in the Play app, the rewarded ads come from Applixir (AppLixir, our video ad provider). Applixir loads its player from cdn.applixir.com and its ads from its partners, which may receive your IP address and browser data and set or read cookies and similar identifiers.',
+          'On game.timing.love and in the Play app, the rewarded ads come from Google AdSense (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland). Google and its partners may receive your IP address, browser and device data and set or read cookies and similar identifiers to deliver and measure ads and to prevent fraud. Data may be transferred to the USA (Google LLC is certified under the EU-US Data Privacy Framework).',
+          'If you are in the EEA, the United Kingdom or Switzerland, Google asks for your consent first; you can refuse or withdraw it there. Legal basis: Art. 6(1)(a) GDPR and § 25(1) TDDDG.',
         ],
+        link: ['Google: how ads partners use data', 'https://policies.google.com/technologies/partner-sites'],
       },
       {
         heading: 'The Google Play app',
